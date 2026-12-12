@@ -1,0 +1,94 @@
+#version 330
+#include "MathUtils.frag"
+#include "DE-Raytracer.frag"
+#info MB3D formula Makin4D p4a, decompiled from Mandelbulb3D (github.com/thargor6/mb3d)
+
+// Makin4D p4a
+// M3Formulas/Makin4D p4a.m3f from github.com/thargor6/mb3d
+// 4D, gradient DE (4 points)
+// Formula code and credits in ../Include/Formulas/Makin4D p4a.frag
+
+#define M3W z.w
+const bool M3_4D = true;
+const bool M3_DIFS = false;
+#define M3_MODE 2
+#define M3_RSTOP 16.0
+#define M3_DESCALE 1.0
+#define M3_JULIA4
+#include "../Include/MB3D-Library.frag"
+#include "../Include/Formulas/Makin4D p4a.frag"
+
+#group MB3D
+// Max iterations (MB3D also stops once |z|^2 passes R bailout)
+uniform int Iterations; slider[1,20,250]
+// Use JuliaC instead of the pixel position
+uniform bool Julia; checkbox[false]
+uniform vec3 JuliaC; slider[(-4,-4,-4),(0,0,0),(4,4,4)]
+uniform float JuliaW; slider[-4,0,4]
+#group default
+
+#define MB3D_FORMULA mb3d_makin4d_p4a_formula
+#include "../Include/MB3D-DE.frag"
+
+#preset Default
+FOV = 0.4
+Eye = 2.7000,1.7100,-3.1950
+Target = 0,0,0
+Up = -0.2286,0.9235,0.3080
+EquiRectangular = false
+AutoFocus = false
+FocalPlane = 1
+Aperture = 0
+Gamma = 1.8636364
+ToneMapping = 1
+Exposure = 0.77830188
+Brightness = 1.00490195
+Contrast = 0.76744185
+AvgLumin = 0.5,0.5,0.5
+Saturation = 1.6262136
+LumCoeff = 0.2125,0.7154,0.0721
+Hue = 0
+GaussianWeight = 1
+AntiAliasScale = 2
+DepthToAlpha = false
+ShowDepth = false
+DepthMagnitude = 1
+Detail = -3.03333331
+DetailAO = -1.22421516
+FudgeFactor = 1
+MaxDistance = 100
+MaxRaySteps = 166
+Dither = 0
+NormalBackStep = 1
+AO = 0,0,0,1
+Specular = 0.67592593
+SpecularExp = 5.641026
+SpecularMax = 6.806283
+SpotLight = 1,1,1,0.05442177
+SpotLightDir = 0.11340208,0.1
+CamLight = 1,1,1,0.97297298
+CamLightMin = 0
+Glow = 1,1,1,1
+GlowMax = 100
+Fog = 0
+HardShadow = 0
+ShadowSoft = 2
+QualityShadows = false
+Reflection = 0
+DebugSun = false
+BaseColor = 1,0.792156863,0.0470588235
+OrbitStrength = 0
+X = 0.5,0.6,0.6,0.699999988
+Y = 1,0.6,0,0.400000006
+Z = 0.8,0.78,1,0.5
+R = 0.4,0.7,1,0.119999997
+BackgroundColor = 0.588235294,0.619607843,0.654901961
+GradientBackground = 0.3
+CycleColors = false
+Cycles = 1.1
+EnableFloor = false
+FloorNormal = 0,0,1
+FloorHeight = 0
+FloorColor = 1,1,1
+Iterations = 20
+#endpreset
